@@ -1,0 +1,345 @@
+
+PostgreSQL stand-alone backend 19.0
+backend> backend> backend> backend> 	 1: version	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: version = "PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: extname	(typeid = 19, len = 64, typmod = -1, byval = f)
+	 2: extversion	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: extname = "plpgsql"	(typeid = 19, len = 64, typmod = -1, byval = f)
+	 2: extversion = "1.0"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: extname = "pg_trgm"	(typeid = 19, len = 64, typmod = -1, byval = f)
+	 2: extversion = "1.6"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: extname = "unaccent"	(typeid = 19, len = 64, typmod = -1, byval = f)
+	 2: extversion = "1.1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: entities	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 2: test_queries	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 3: duplicate_name_keys	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1: entities = "14229"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 2: test_queries = "1000"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 3: duplicate_name_keys = "57"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+backend> 	 1: lei	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: nom	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: lei	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: nom	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: score	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: lei = "969500903YW4AJX7CF95"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: nom = "NET ZERO 2050"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: score = "0.8125"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: saisie	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: intended_name	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: lei_attendu	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: saisie = "NET ZERO 20550"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: intended_name = "NET ZERO 2050"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: lei_attendu = "969500903YW4AJX7CF95"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: phase	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: phase = "Before GIN (warm-up then three measured executions)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: lei	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: nom	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: score	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: lei = "969500903YW4AJX7CF95"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: nom = "NET ZERO 2050"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: score = "0.8125"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Limit  (cost=650.17..650.18 rows=1 width=42) (actual time=41.677..41.678 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Sort  (cost=650.17..650.18 rows=1 width=42) (actual time=41.676..41.677 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Key: (similarity(name_key, btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))) DESC, lei"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Seq Scan on entity e  (cost=0.00..650.16 rows=1 width=42) (actual time=34.943..41.671 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Filter: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Rows Removed by Filter: 14228"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.319 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 41.691 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Limit  (cost=650.17..650.18 rows=1 width=42) (actual time=41.623..41.624 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Sort  (cost=650.17..650.18 rows=1 width=42) (actual time=41.623..41.623 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Key: (similarity(name_key, btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))) DESC, lei"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Seq Scan on entity e  (cost=0.00..650.16 rows=1 width=42) (actual time=34.855..41.618 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Filter: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Rows Removed by Filter: 14228"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.313 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 41.637 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Limit  (cost=650.17..650.18 rows=1 width=42) (actual time=41.741..41.742 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Sort  (cost=650.17..650.18 rows=1 width=42) (actual time=41.740..41.741 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Key: (similarity(name_key, btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))) DESC, lei"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Seq Scan on entity e  (cost=0.00..650.16 rows=1 width=42) (actual time=34.982..41.736 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Filter: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Rows Removed by Filter: 14228"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=330"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.319 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 41.755 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+backend> 	 1: gin_bytes	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 2: gin_size	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: gin_bytes = "1204224"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 2: gin_size = "1176 kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: phase	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: phase = "After GIN (warm-up then three measured executions)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: lei	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: nom	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: score	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: lei = "969500903YW4AJX7CF95"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: nom = "NET ZERO 2050"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: score = "0.8125"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Limit  (cost=138.57..138.58 rows=1 width=42) (actual time=0.130..0.130 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Sort  (cost=138.57..138.58 rows=1 width=42) (actual time=0.130..0.130 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Key: (similarity(name_key, btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))) DESC, lei"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Bitmap Heap Scan on entity e  (cost=134.53..138.56 rows=1 width=42) (actual time=0.128..0.128 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Recheck Cond: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Rows Removed by Index Recheck: 1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Heap Blocks: exact=2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              ->  Bitmap Index Scan on entity_name_gin  (cost=0.00..134.53 rows=1 width=0) (actual time=0.113..0.113 rows=2.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Cond: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Searches: 1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buffers: shared hit=31"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.271 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 0.141 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Limit  (cost=138.57..138.58 rows=1 width=42) (actual time=0.141..0.142 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Sort  (cost=138.57..138.58 rows=1 width=42) (actual time=0.141..0.141 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Key: (similarity(name_key, btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))) DESC, lei"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Bitmap Heap Scan on entity e  (cost=134.53..138.56 rows=1 width=42) (actual time=0.139..0.139 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Recheck Cond: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Rows Removed by Index Recheck: 1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Heap Blocks: exact=2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              ->  Bitmap Index Scan on entity_name_gin  (cost=0.00..134.53 rows=1 width=0) (actual time=0.120..0.120 rows=2.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Cond: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Searches: 1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buffers: shared hit=31"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.262 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 0.151 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Limit  (cost=138.57..138.58 rows=1 width=42) (actual time=0.162..0.163 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Sort  (cost=138.57..138.58 rows=1 width=42) (actual time=0.162..0.162 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Key: (similarity(name_key, btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))) DESC, lei"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Bitmap Heap Scan on entity e  (cost=134.53..138.56 rows=1 width=42) (actual time=0.159..0.160 rows=1.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Recheck Cond: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Rows Removed by Index Recheck: 1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Heap Blocks: exact=2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=33"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              ->  Bitmap Index Scan on entity_name_gin  (cost=0.00..134.53 rows=1 width=0) (actual time=0.141..0.141 rows=2.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Cond: (name_key % btrim(regexp_replace(lower(unaccent('NET ZERO 20550'::text)), '[^[:alnum:]]+'::text, ' '::text, 'g'::text)))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Searches: 1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buffers: shared hit=31"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.352 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 0.175 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+backend> backend> 	 1: method	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: total	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 3: correct	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 4: wrong	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 5: no_match	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 6: accuracy_pct	(typeid = 1700, len = -1, typmod = -1, byval = f)
+	----
+	 1: method = "exact"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: total = "1000"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 3: correct = "124"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 4: wrong = "2"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 5: no_match = "874"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 6: accuracy_pct = "12.40"	(typeid = 1700, len = -1, typmod = -1, byval = f)
+	----
+	 1: method = "trigram"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: total = "1000"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 3: correct = "872"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 4: wrong = "81"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 5: no_match = "47"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 6: accuracy_pct = "87.20"	(typeid = 1700, len = -1, typmod = -1, byval = f)
+	----
+backend> 	 1: query_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: returned_name	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 5: score	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: query_id = "5"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "EMBRtNS LE BIGNON"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "EMBRUNS"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: query_id = "15"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "OSTAA PARIS"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "OSTARA"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: returned_name = "OASYS PARIS"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 5: score = "0.4117647"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: query_id = "17"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "l'olivier VARENNES-JARCY"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "L'OLIVIER"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: returned_name = "L OLIVIER"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 5: score = "0.4"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: query_id = "22"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "FINSAMbT"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "FINSMART"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: query_id = "27"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "bering MARSEILLE 2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "BERING"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: returned_name = "SCI BAGAN MARSEILLE"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 5: score = "0.39285713"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: query_id = "48"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "OMErA LILLE"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "OMEGA"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: returned_name = "AXIS LILLE"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 5: score = "0.3529412"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: query_id = "49"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "MOTU1 5"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "MOTU 15"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: returned_name = "MOTUL"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 5: score = "0.4"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+	 1: query_id = "57"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: saisie = "HALEV 1A"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 3: expected_name = "HALEVY A1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: returned_name = "HALEVY A2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 5: score = "0.35714287"	(typeid = 700, len = 4, typmod = -1, byval = t)
+	----
+backend> backend> backend> 

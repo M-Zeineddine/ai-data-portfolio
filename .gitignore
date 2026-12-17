@@ -4,8 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-# Data & model artifacts
-data/
+# Data & model artifacts (large/generated, not small reference datasets)
 *.npz
 mlruns/
 mlflow.db
