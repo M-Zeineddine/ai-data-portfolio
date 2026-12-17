@@ -1,0 +1,14 @@
+﻿Product_Code;Product;Category;Unit_Cost
+PAD-01;Off-peak court (1.5 h);Courts - Off-peak;9
+PAD-02;Peak-hour court (1.5 h);Courts - Peak hours;11
+PAD-03;Group lesson (per player);Lessons - Group;9
+PAD-03;Group lesson (per player);Lessons - Group;10
+PAD-04;Private lesson (1 h);Lessons - Private;35
+pad-05;Weekend camp;Lessons - Camps;45
+PAD-06;Racket rental;Shop - Rental;0.8
+PAD-07;Tube of 3 balls;Shop - Accessories;3.5
+PAD-08;Beginner racket;Shop - Rackets;41
+PAD-09;Overgrip;Shop - Accessories;1.4
+PAD-10;Soft drink;Bar - Drinks;0.8
+PAD-11 ;Draft beer;Bar - Drinks;1.5
+PAD-12;Afterwork deal;Bar - Deals;5
