@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data & model artifacts
+data/
+*.npz
+mlruns/
+mlflow.db
+
+# Secrets
+*passwords*.json
+.env
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+.venv
+data
+mlruns
+notebooks
+screenshots
+__pycache__
+*.npz

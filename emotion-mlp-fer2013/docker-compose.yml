@@ -1,0 +1,14 @@
+# docker compose up --build   ->  Airflow UI on http://localhost:8080
+services:
+  airflow:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # login for the Airflow UI: admin / admin
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/passwords.json
+    volumes:
+      - ./data:/opt/airflow/project/data        # fer2013.npz here to skip the download
+      - ./mlruns:/opt/airflow/project/mlruns    # MLflow database (mlflow.db)
+      - ./airflow_passwords.json:/opt/airflow/passwords.json
